@@ -4,14 +4,26 @@
     "project_id": "vyro-97386",
     "storage_bucket": "vyro-97386.firebasestorage.app"
   },
-  "client": [{
-    "client_info": {
-      "mobilesdk_app_id": "1:39844332811:android:c62181341738f3eba0ce0e",
-      "android_client_info": {"package_name": "com.example.shorts_app"}
-    },
-    "oauth_client": [],
-    "api_key": [{"current_key": "AIzaSyBA23-ePvYOaBFfuaOJZlfCA3wD69E9wQU"}],
-    "services": {"appinvite_service": {"other_platform_oauth_client": []}}
-  }],
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:39844332811:android:c62181341738f3eba0ce0e",
+        "android_client_info": {
+          "package_name": "com.example.shorts_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBA23-ePvYOaBFfuaOJZlfCA3wD69E9wQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
   "configuration_version": "1"
 }
