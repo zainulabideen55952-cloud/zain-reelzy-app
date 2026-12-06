@@ -15,7 +15,7 @@ class ApiController {
     if (baseUrl.isEmpty) {
       throw StateError('VYRO server is not configured. Set API_BASE_URL when building the app.');
     }
-    return _buildUri(endpoint);
+    return Uri.parse('$baseUrl$endpoint');
   }
 
   Future<dynamic> get(String endpoint) async {
