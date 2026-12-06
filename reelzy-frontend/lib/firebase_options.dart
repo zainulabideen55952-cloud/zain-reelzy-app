@@ -16,7 +16,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIza' + 'SyBA23-ePvYOaBFfuaOJZlfCA3wD69E9wQU',
+    apiKey: 'AIzaSyBA23-ePvYOaBFfuaOJZlfCA3wD69E9wQU',
     appId: '1:39844332811:android:c62181341738f3eba0ce0e',
     messagingSenderId: '39844332811',
     projectId: 'vyro-97386',
