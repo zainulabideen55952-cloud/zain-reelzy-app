@@ -16,7 +16,7 @@
         android:name="${applicationName}"
         android:largeHeap="true"
         android:hardwareAccelerated="true"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@drawable/vyro_launcher_icon">
         <activity
             android:name=".MainActivity"
             android:exported="true"
