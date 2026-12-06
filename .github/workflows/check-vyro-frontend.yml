@@ -1,0 +1,35 @@
+name: Validate VYRO Flutter App
+
+on:
+  push:
+    paths:
+      - 'reelzy-frontend/**'
+      - '.github/workflows/check-vyro-frontend.yml'
+  pull_request:
+    paths:
+      - 'reelzy-frontend/**'
+      - '.github/workflows/check-vyro-frontend.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: reelzy-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.7'
+          channel: stable
+          cache: true
+      - name: Install Flutter dependencies
+        run: flutter pub get
+      - name: Analyze Dart code
+        run: flutter analyze
+      - name: Run Flutter tests
+        run: flutter test
