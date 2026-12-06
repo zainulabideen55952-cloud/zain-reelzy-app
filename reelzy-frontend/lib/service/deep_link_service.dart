@@ -5,12 +5,10 @@ import 'package:app_links/app_links.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
-import 'package:shorts_app/model/post_model.dart';
 import 'package:shorts_app/model/reel_model.dart';
 import 'package:shorts_app/model/user_profile.dart';
 import 'package:shorts_app/controller/media/media_controller.dart';
 import 'package:shorts_app/controller/profile/profile_controller.dart';
-import 'package:shorts_app/controller/profile/follow_controller.dart';
 import 'package:shorts_app/screen/fullscreen_video_screen.dart';
 import 'package:shorts_app/screen/profile/profile_screen.dart';
 
@@ -128,11 +126,8 @@ class DeepLinkService extends GetxService {
       
 
       final profileController = Get.find<ProfileController>();
-      final followController = Get.find<FollowController>();
       
       await profileController.getUserProfile(userId);
-      
-      Get.back(); 
       
       final userProfile = UserProfile(
         userId: userId,
@@ -150,7 +145,6 @@ class DeepLinkService extends GetxService {
       ));
       
     } catch (e) {
-      Get.back();
       print('Error loading profile: $e');
     
     }
@@ -176,11 +170,12 @@ class DeepLinkService extends GetxService {
         username = reel.username;
         description = reel.description;
         hashtags = reel.hashtags;
-      } else if (reel is ReelModel) {
-        reelId = reel.id;
-        username = reel.username ?? 'Unknown';
-        description = reel.description ?? '';
-        hashtags = []; 
+      } else if (reel is Map<String, dynamic>) {
+        reelId = reel['id']?.toString() ?? '';
+        username = reel['username']?.toString() ?? 'Unknown';
+        description = reel['description']?.toString() ?? '';
+        hashtags = List<String>.from(reel['hashtags'] ?? const []);
+        if (reelId.isEmpty) throw Exception('Reel ID is missing');
       } else {
         throw Exception('Invalid reel type');
       }
