@@ -7,10 +7,19 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiController {
-  final String baseUrl = 'YOUR URL';
+  // Set the production API endpoint at build time with --dart-define=API_BASE_URL=https://your-api.example.com
+  // Keeping this empty by default prevents shipping a fake placeholder URL.
+  final String baseUrl = const String.fromEnvironment('API_BASE_URL');
+
+  Uri _buildUri(String endpoint) {
+    if (baseUrl.isEmpty) {
+      throw StateError('VYRO server is not configured. Set API_BASE_URL when building the app.');
+    }
+    return _buildUri(endpoint);
+  }
 
   Future<dynamic> get(String endpoint) async {
-    final url = Uri.parse('$baseUrl$endpoint');
+    final url = _buildUri(endpoint);
     print('REQUEST: GET $url');
 
     try {
@@ -31,7 +40,7 @@ class ApiController {
   }
 
   Future<dynamic> post(String endpoint, Map<String, dynamic> data) async {
-    final url = Uri.parse('$baseUrl$endpoint');
+    final url = _buildUri(endpoint);
     print('REQUEST: POST $url');
 
     try {
@@ -64,7 +73,7 @@ class ApiController {
 
       final response = await http
           .post(
-            Uri.parse('$baseUrl$endpoint'),
+            _buildUri(endpoint),
             headers: {'Content-Type': 'application/json'},
             body: json.encode(data),
           )
@@ -94,7 +103,7 @@ class ApiController {
   }
 
   Future<dynamic> patch(String endpoint, Map<String, dynamic> data) async {
-    final url = Uri.parse('$baseUrl$endpoint');
+    final url = _buildUri(endpoint);
 
     try {
       final response = await http.patch(
