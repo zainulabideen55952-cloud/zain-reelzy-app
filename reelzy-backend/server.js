@@ -26,12 +26,17 @@ const PORT = process.env.PORT || 3000;
 
 
 const gracefulShutdown = () => {
-    console.log('HTTP server closed');
-    mongoose.connection.close(false, () => {
-        console.log('MongoDB connection closed');
-        process.exit(0);
+    server.close(() => {
+        console.log('HTTP server closed');
+        mongoose.connection.close(false, () => {
+            console.log('MongoDB connection closed');
+            process.exit(0);
+        });
     });
 };
+
+process.on('SIGTERM', gracefulShutdown);
+process.on('SIGINT', gracefulShutdown);
 
 
 async function startServer() {
