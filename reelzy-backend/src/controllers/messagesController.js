@@ -13,7 +13,7 @@ const sendMessage = async (req, res) => {
       receiverId,
       text,
       imageUrl,
-      conversationId: conversationId || [senderId, receiverId].sort().join('_'),
+      conversationId: conversationId || [senderId, receiverId].sort().join('-'),
     });
 
     const saved = await message.save();
