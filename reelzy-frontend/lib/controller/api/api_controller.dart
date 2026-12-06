@@ -1,128 +1,24 @@
 import 'dart:async';
-
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 
 class ApiController {
-  // Set the production API endpoint at build time with --dart-define=API_BASE_URL=https://your-api.example.com
-  // Keeping this empty by default prevents shipping a fake placeholder URL.
+  // Configure the production URL with --dart-define=API_BASE_URL=https://api.example.com
   final String baseUrl = const String.fromEnvironment('API_BASE_URL');
 
   Uri _buildUri(String endpoint) {
-    if (baseUrl.isEmpty) {
-      throw StateError('VYRO server is not configured. Set API_BASE_URL when building the app.');
-    }
-    final normalizedBase = baseUrl.replaceFirst(RegExp(r'/+
-  }
-
-  Future<dynamic> get(String endpoint) async {
-    final url = _buildUri(endpoint);
-    print('REQUEST: GET $url');
-
-    try {
-      final response = await http.get(url);
-
-      print('RESPONSE: ${response.statusCode} $url');
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        //   print(response.body);
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('API Error: ${response.body}');
-      }
-    } catch (e) {
-      print('GET Error: $e');
-      rethrow;
-    }
-  }
-
-  Future<dynamic> post(String endpoint, Map<String, dynamic> data) async {
-    final url = _buildUri(endpoint);
-    print('REQUEST: POST $url');
-
-    try {
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(data),
+    if (baseUrl.trim().isEmpty) {
+      throw StateError(
+        'VYRO server is not configured. Set API_BASE_URL when building the app.',
       );
-
-      print('RESPONSE: ${response.statusCode} $url');
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('API Error: ${response.body}');
-      }
-    } catch (e) {
-      print('POST Error: $e');
-      rethrow;
     }
-  }
 
-  Future<Map<String, dynamic>?> postT(
-    String endpoint,
-    Map<String, dynamic> data,
-  ) async {
-    try {
-      print('REQUEST: POST $baseUrl$endpoint');
-      print('DATA: $data');
+    final normalizedBase = baseUrl.trim().replaceFirst(RegExp(r'/+$'), '');
+    final normalizedEndpoint =
+        endpoint.startsWith('/') ? endpoint : '/$endpoint';
+    final uri = Uri.parse(normalizedBase + normalizedEndpoint);
 
-      final response = await http
-          .post(
-            _buildUri(endpoint),
-            headers: {'Content-Type': 'application/json'},
-            body: json.encode(data),
-          )
-          .timeout(
-            Duration(seconds: 15),
-            onTimeout: () {
-              print('API timeout after 15 seconds');
-              throw TimeoutException('Request timeout');
-            },
-          );
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        return json.decode(response.body);
-      } else {
-        return {
-          'success': false,
-          'message': 'Server error: ${response.statusCode}',
-        };
-      }
-    } on TimeoutException catch (e) {
-      print('Timeout: $e');
-      return null;
-    } catch (e) {
-      print('API Error: $e');
-      return null;
-    }
-  }
-
-  Future<dynamic> patch(String endpoint, Map<String, dynamic> data) async {
-    final url = _buildUri(endpoint);
-
-    try {
-      final response = await http.patch(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(data),
-      );
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('API Error: ${response.body}');
-      }
-    } catch (e) {
-      print('PATCH Error: $e');
-      rethrow;
-    }
-  }
-}
-), '');
-    final normalizedEndpoint = endpoint.startsWith('/') ? endpoint : '/$endpoint';
-    final uri = Uri.parse('$normalizedBase$normalizedEndpoint');
     if (uri.scheme != 'https' && uri.scheme != 'http') {
       throw StateError('API_BASE_URL must start with http:// or https://');
     }
@@ -131,47 +27,33 @@ class ApiController {
 
   Future<dynamic> get(String endpoint) async {
     final url = _buildUri(endpoint);
-    print('REQUEST: GET $url');
+    final response = await http.get(url).timeout(const Duration(seconds: 20));
 
-    try {
-      final response = await http.get(url);
-
-      print('RESPONSE: ${response.statusCode} $url');
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        //   print(response.body);
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('API Error: ${response.body}');
-      }
-    } catch (e) {
-      print('GET Error: $e');
-      rethrow;
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return jsonDecode(response.body);
     }
+    throw Exception('API Error: ' +
+        response.statusCode.toString() +
+        ' ' +
+        response.body);
   }
 
   Future<dynamic> post(String endpoint, Map<String, dynamic> data) async {
-    final url = _buildUri(endpoint);
-    print('REQUEST: POST $url');
+    final response = await http
+        .post(
+          _buildUri(endpoint),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode(data),
+        )
+        .timeout(const Duration(seconds: 20));
 
-    try {
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(data),
-      );
-
-      print('RESPONSE: ${response.statusCode} $url');
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('API Error: ${response.body}');
-      }
-    } catch (e) {
-      print('POST Error: $e');
-      rethrow;
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return jsonDecode(response.body);
     }
+    throw Exception('API Error: ' +
+        response.statusCode.toString() +
+        ' ' +
+        response.body);
   }
 
   Future<Map<String, dynamic>?> postT(
@@ -179,58 +61,45 @@ class ApiController {
     Map<String, dynamic> data,
   ) async {
     try {
-      print('REQUEST: POST $baseUrl$endpoint');
-      print('DATA: $data');
-
       final response = await http
           .post(
             _buildUri(endpoint),
             headers: {'Content-Type': 'application/json'},
-            body: json.encode(data),
+            body: jsonEncode(data),
           )
-          .timeout(
-            Duration(seconds: 15),
-            onTimeout: () {
-              print('API timeout after 15 seconds');
-              throw TimeoutException('Request timeout');
-            },
-          );
+          .timeout(const Duration(seconds: 15));
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return json.decode(response.body);
-      } else {
-        return {
-          'success': false,
-          'message': 'Server error: ${response.statusCode}',
-        };
+        final decoded = jsonDecode(response.body);
+        return decoded is Map<String, dynamic> ? decoded : null;
       }
-    } on TimeoutException catch (e) {
-      print('Timeout: $e');
+
+      return {
+        'success': false,
+        'message': 'Server error: ' + response.statusCode.toString(),
+      };
+    } on TimeoutException {
       return null;
-    } catch (e) {
-      print('API Error: $e');
+    } catch (_) {
       return null;
     }
   }
 
   Future<dynamic> patch(String endpoint, Map<String, dynamic> data) async {
-    final url = _buildUri(endpoint);
+    final response = await http
+        .patch(
+          _buildUri(endpoint),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode(data),
+        )
+        .timeout(const Duration(seconds: 20));
 
-    try {
-      final response = await http.patch(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(data),
-      );
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('API Error: ${response.body}');
-      }
-    } catch (e) {
-      print('PATCH Error: $e');
-      rethrow;
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return jsonDecode(response.body);
     }
+    throw Exception('API Error: ' +
+        response.statusCode.toString() +
+        ' ' +
+        response.body);
   }
 }
