@@ -71,10 +71,10 @@ class _SplashScreenState extends State<SplashScreen>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF1a472a), 
-              Color(0xFF2D7A4F), 
-              Color(0xFF3B9A65), 
-              Color(0xFF4DB87F), 
+              Color(0xFF111027),
+              Color(0xFF27204F),
+              Color(0xFF50318A),
+              Color(0xFF8B5CF6), 
             ],
             stops: [0.0, 0.3, 0.7, 1.0],
           ),
@@ -142,11 +142,29 @@ class _SplashScreenState extends State<SplashScreen>
             scale: _scaleAnimation.value,
             child: FadeTransition(
               opacity: _fadeAnimation,
-              child: Image.asset(
-                'assets/logo/reelzyT.png',
-                width: 400,
-                height: 400,
-                fit: BoxFit.contain,
+              child: Container(
+                width: 176,
+                height: 176,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(48),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.22),
+                      blurRadius: 30,
+                      offset: const Offset(0, 14),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.play_arrow_rounded,
+                  color: Colors.white,
+                  size: 112,
+                ),
               ),
             ),
           );
@@ -165,7 +183,7 @@ class _SplashScreenState extends State<SplashScreen>
                 child: Column(
                   children: [
                     Text(
-                      'Reelzy',
+                      'Zain Reels',
                       style: GoogleFonts.inter(
                         color: Colors.white,
                         fontSize: 48,
@@ -175,7 +193,7 @@ class _SplashScreenState extends State<SplashScreen>
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Connect • Create • Share',
+                      'Create • Watch • Connect',
                       style: GoogleFonts.inter(
                         color: Colors.white.withOpacity(0.9),
                         fontSize: 16,
