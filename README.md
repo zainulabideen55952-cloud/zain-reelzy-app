@@ -1,10 +1,10 @@
-# Zain Reels - Social Media & Short Video Platform
+# VYRO - Social Media & Short Video Platform
 
 <div align="center">
 
-<img src="assets/icon/app_icon.png.png" width="160" alt="Zain Reels Logo"/>
+<img src="assets/icon/app_icon.png.png" width="160" alt="VYRO Logo"/>
 
-**Zain Reels is a social platform for sharing short videos, stories, and connecting with friends.**
+**VYRO is a social platform for sharing short videos, stories, and connecting with friends.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.7.0-02569B?logo=flutter)](https://flutter.dev)
 [![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js)](https://nodejs.org)
@@ -20,7 +20,7 @@
 
 ## Overview
 
-Zain Reels is a modern social media application that combines the core features of leading platforms like TikTok, Instagram, and Snapchat. Built with Flutter for cross-platform mobile development and Node.js for a robust backend, Reelzy offers real-time messaging, video sharing, stories, and WebRTC-powered voice/video calls.
+VYRO is a modern social media application that combines the core features of leading platforms like TikTok, Instagram, and Snapchat. Built with Flutter for cross-platform mobile development and Node.js for a robust backend, VYRO offers real-time messaging, video sharing, stories, and WebRTC-powered voice/video calls.
 
 **Production-Ready and Battle-Tested**: This application has been rigorously tested with bulk seeded data including thousands of reels, posts, user interactions, comments, and messages. Performance remains smooth and responsive even under heavy load.
 
@@ -32,7 +32,7 @@ Zain Reels is a modern social media application that combines the core features 
 
 <div align="center">
   <a href="https://youtu.be/c4MJoybF7N8?si=pSx8JYZ-Dm6Wqql9">
-    <img src="https://img.youtube.com/vi/c4MJoybF7N8/maxresdefault.jpg" alt="Zain Reels - Full App Demo" width="700"/>
+    <img src="https://img.youtube.com/vi/c4MJoybF7N8/maxresdefault.jpg" alt="VYRO - Full App Demo" width="700"/>
   </a>
   <p><b>Click to watch the complete feature demonstration</b></p>
   <p><i>See all features in action: Authentication, Reels, Messaging, Calls, Stories, and more.</i></p>
