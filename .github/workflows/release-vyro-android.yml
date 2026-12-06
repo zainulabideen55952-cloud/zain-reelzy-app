@@ -1,0 +1,57 @@
+name: Build Signed VYRO Android Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: reelzy-frontend
+    env:
+      API_BASE_URL: ${{ secrets.API_BASE_URL }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/reelzy-frontend/android/app/vyro-release.jks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.7'
+          channel: stable
+          cache: true
+      - name: Check release configuration
+        run: |
+          test -n "$API_BASE_URL" || (echo "Missing API_BASE_URL repository secret" && exit 1)
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Missing ANDROID_KEYSTORE_BASE64 repository secret" && exit 1)
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD repository secret" && exit 1)
+          test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS repository secret" && exit 1)
+          test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD repository secret" && exit 1)
+      - name: Restore private Android signing key
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          test -s "$ANDROID_KEYSTORE_PATH"
+      - name: Install Flutter dependencies
+        run: flutter pub get
+      - name: Run Flutter tests
+        run: flutter test
+      - name: Build signed APK
+        run: flutter build apk --release --dart-define=API_BASE_URL="$API_BASE_URL"
+      - name: Build signed Android App Bundle
+        run: flutter build appbundle --release --dart-define=API_BASE_URL="$API_BASE_URL"
+      - name: Upload signed release files
+        uses: actions/upload-artifact@v4
+        with:
+          name: VYRO-android-release
+          path: |
+            reelzy-frontend/build/app/outputs/flutter-apk/app-release.apk
+            reelzy-frontend/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
