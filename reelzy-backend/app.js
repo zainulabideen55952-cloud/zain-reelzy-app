@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
-const routes = require('./src/routes/router')
+const routes = require('./src/routes/router');
 const { connectDB } = require('./src/config/database');
 
 const app = express();
@@ -23,22 +23,23 @@ const requiredEnvVars = [
 for (const envVar of requiredEnvVars) {
     if (!process.env[envVar]) {
         console.error(`Error env not set ${envVar}`);
-        process.exit();
+        process.exit(1);
     }
 }
 
 
 connectDB();
 
-console.log(routes.stack.map(r => r.route?.path))
-app.use('/', routes);
-
 app.get('/health', (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: 'Server is running',
+    const databaseReady = require('mongoose').connection.readyState === 1;
+    res.status(databaseReady ? 200 : 503).json({
+        success: databaseReady,
+        service: 'VYRO API',
+        database: databaseReady ? 'connected' : 'disconnected',
         timestamp: new Date().toISOString(),
     });
 });
+
+app.use('/', routes);
 
 module.exports = app;
