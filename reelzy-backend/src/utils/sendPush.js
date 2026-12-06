@@ -1,38 +1,37 @@
-const admin = require('./firebase');
+const { getFirebaseAdmin } = require('./firebase');
 
-async function sendPushNotification({ token, title, body, data }) {
+async function sendPushNotification({ token, title, body, data = {} }) {
   if (!token) {
-    console.log('No FCM token provided');
     return { success: false, reason: 'no_token' };
+  }
+
+  const admin = getFirebaseAdmin();
+  if (!admin) {
+    return { success: false, reason: 'firebase_admin_not_configured' };
   }
 
   try {
     const response = await admin.messaging().send({
       token,
-      notification: {
-        title,
-        body,
-      },
-      data,
-      android: {
-        priority: 'high',
-      },
+      notification: { title, body },
+      data: Object.fromEntries(
+        Object.entries(data).map(([key, value]) => [key, String(value)])
+      ),
+      android: { priority: 'high' },
     });
 
-    console.log('Push notification sent successfully:', response);
     return { success: true, messageId: response };
   } catch (error) {
-    console.log('Push notification failed:', error.code, error.message);
+    console.error('Push notification failed:', error.code, error.message);
 
     if (
       error.code === 'messaging/registration-token-not-registered' ||
       error.code === 'messaging/invalid-registration-token'
     ) {
-      console.log('🗑️ Token is invalid - should be removed from database');
       return { success: false, reason: 'invalid_token', shouldDelete: true };
     }
 
-    return { success: false, reason: error.code };
+    return { success: false, reason: error.code || 'send_failed' };
   }
 }
 
