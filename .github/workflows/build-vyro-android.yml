@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - '.github/workflows/build-vyro-android.yml'
+      - 'reelzy-frontend/**'
 
 jobs:
   build:
