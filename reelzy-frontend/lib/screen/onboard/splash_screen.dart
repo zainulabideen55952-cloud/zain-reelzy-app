@@ -183,17 +183,17 @@ class _SplashScreenState extends State<SplashScreen>
                 child: Column(
                   children: [
                     Text(
-                      'Zain Reels',
+                      'VYRO',
                       style: GoogleFonts.inter(
                         color: Colors.white,
-                        fontSize: 48,
+                        fontSize: 54,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: -1.5,
+                        letterSpacing: 5,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Create • Watch • Connect',
+                      'CREATE  •  WATCH  •  CONNECT',
                       style: GoogleFonts.inter(
                         color: Colors.white.withOpacity(0.9),
                         fontSize: 16,
