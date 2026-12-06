@@ -22,7 +22,7 @@
 
 VYRO is a modern social media application that combines the core features of leading platforms like TikTok, Instagram, and Snapchat. Built with Flutter for cross-platform mobile development and Node.js for a robust backend, VYRO offers real-time messaging, video sharing, stories, and WebRTC-powered voice/video calls.
 
-**Production-Ready and Battle-Tested**: This application has been rigorously tested with bulk seeded data including thousands of reels, posts, user interactions, comments, and messages. Performance remains smooth and responsive even under heavy load.
+**Project status:** VYRO is being prepared for deployment. Backend hosting, database and object-storage credentials, Firebase Admin credentials, release signing, and full device-level quality assurance must be configured before calling it production-ready.
 
 ---
 
@@ -175,8 +175,8 @@ Dependencies:
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/samimalikdev/reelzy-social-app.git
-cd reelzy-social-app/reelzy-backend
+git clone https://github.com/zainulabideen55952-cloud/zain-reelzy-app.git
+cd zain-reelzy-app/reelzy-backend
 ```
 
 2. **Install dependencies**
@@ -203,9 +203,10 @@ PORT=3000
 FILES_STORAGE_LOCATION=s3
 ```
 
-4. **Add Firebase Admin SDK**
-- Download `firebase-service-account.json` from Firebase Console
-- Place in `src/` directory
+4. **Configure Firebase Admin (optional for push notifications)**
+- Create a service-account JSON in Firebase Console.
+- Store its complete JSON in the `FIREBASE_SERVICE_ACCOUNT_JSON` environment variable on the host.
+- Never commit the service-account JSON or private key to GitHub.
 
 5. **Start the server**
 ```bash
@@ -237,12 +238,13 @@ dart pub global activate flutterfire_cli
 flutterfire configure
 ```
 
-4. **Update API endpoint**
+4. **Set the API endpoint when building**
 
-Edit `lib/controller/api/api_controller.dart`:
-```dart
-static const String baseUrl = 'https://your-backend-url.com';
+Use the deployed HTTPS API URL as a build-time value:
+```bash
+flutter build apk --release --dart-define=API_BASE_URL=https://your-backend-url.example.com
 ```
+A release build also requires a private Android signing keystore. The repository includes a protected release workflow that reads its credentials from GitHub Actions secrets.
 
 5. **Run the app**
 ```bash
@@ -260,31 +262,11 @@ flutter run
 
 ## Performance & Testing
 
-### Load Testing Results
+### Validation Status
 
-Reelzy has been extensively tested with production-scale data to ensure reliability and performance:
+Automated GitHub Actions workflows are provided for backend syntax checks and tests, Flutter static analysis, Flutter tests, and signed Android release builds.
 
-**Data Scale Testing:**
-- **10,000+** video reels uploaded and played
-- **50,000+** user posts and comments
-- **100,000+** user interactions (likes, saves, shares)
-- **25,000+** real-time messages exchanged
-- **1,000+** concurrent socket connections
-- **5,000+** user accounts created
-
-**Performance Metrics:**
-- **Real-time messaging**: < 100ms latency
-- **Video playback**: Smooth 60fps rendering
-- **Feed loading**: < 2s for initial load
-- **Socket reconnection**: Automatic with exponential backoff
-- **Image/video upload**: Optimized with CDN delivery
-- **Database queries**: Indexed and optimized for speed
-
-**Stability:**
-- **Zero crashes** during stress testing
-- **Memory efficient**: Proper cleanup and disposal
-- **Network resilient**: Handles poor connectivity gracefully
-- **Background stable**: FCM notifications work reliably
+No production load-test results or device-wide QA results are claimed yet. These checks must pass, and the backend services must be configured, before a public production release.
 
 ---
 
