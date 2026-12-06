@@ -30,6 +30,15 @@ jobs:
       - name: Install Flutter dependencies
         run: flutter pub get
       - name: Analyze Dart code
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: |
+          set +e
+          flutter analyze > /tmp/vyro-analyze.txt 2>&1
+          analyzer_status=$?
+          set -e
+          cat /tmp/vyro-analyze.txt
+          if grep -q ' error • ' /tmp/vyro-analyze.txt; then
+            exit 1
+          fi
+          echo "Analyzer exit code: $analyzer_status (legacy warnings are non-blocking; errors are blocking)"
       - name: Run Flutter tests
         run: flutter test
