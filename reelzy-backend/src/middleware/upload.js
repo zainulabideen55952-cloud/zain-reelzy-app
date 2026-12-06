@@ -4,7 +4,7 @@ const { s3Client } = require('../config/s3');
 const { generateFileName } = require('../utils/helpers');
 const path = require("path");
 
-const videoExts = [".mp4", ".mov", ".avi", ".mkv"];
+const videoExts = [".mp4", ".mov", ".avi", ".mkv", ".webm"];
 const audioExts = [".mp3", ".wav", ".aac"];
 const imageExts = [".jpg", ".jpeg", ".png", ".gif"];
 
