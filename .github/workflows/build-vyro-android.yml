@@ -1,4 +1,5 @@
 name: Build VYRO Android APK
+# Rebuild with the compatible Flutter and Android Gradle toolchain
 
 on:
   workflow_dispatch:
