@@ -270,6 +270,21 @@ No production load-test results or device-wide QA results are claimed yet. These
 
 ---
 
+## Signed Android Release
+
+The manual GitHub Actions workflow `.github/workflows/release-vyro-android.yml` builds a signed APK and Android App Bundle after the backend is deployed.
+
+Configure these repository Actions secrets before running that workflow:
+- `API_BASE_URL`: the deployed HTTPS API base URL
+- `ANDROID_KEYSTORE_BASE64`: Base64-encoded private release keystore
+- `ANDROID_KEYSTORE_PASSWORD`: keystore password
+- `ANDROID_KEY_ALIAS`: key alias
+- `ANDROID_KEY_PASSWORD`: key password
+
+Keep the original keystore and passwords in a secure place. Do not commit them to the repository. Losing the release key can prevent future updates from being signed with the same app identity.
+
+---
+
 ## Architecture
 
 ### System Architecture
@@ -409,6 +424,6 @@ For support, email samimalik33334@gmail.com or open an issue in this repository.
 
 Star this repo if you find it helpful.
 
-**Tested at Scale • Production Ready • Built to Perform**
+**Under Active Integration • Built with Flutter & Node.js**
 
 </div>
