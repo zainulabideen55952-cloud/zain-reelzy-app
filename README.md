@@ -427,3 +427,17 @@ Star this repo if you find it helpful.
 **Under Active Integration • Built with Flutter & Node.js**
 
 </div>
+
+## Free backend deployment (testing)
+
+The repository includes a Render Blueprint at `render.yaml` for a **free testing deployment** of the Node.js API.
+
+1. Create a free MongoDB Atlas cluster (M0, 512 MB) and copy its connection URI.
+2. Create a Cloudflare R2 Standard bucket and an S3 API token. Use the R2 S3 endpoint, set `AWS_REGION=auto`, and use the bucket name as `AWS_S3_BUCKET`.
+3. Sign in to Render, connect this GitHub repository, and create a new Blueprint from the repository's `render.yaml`. Choose the `free` plan only.
+4. Enter the database URI and R2 credentials when Render asks for the Blueprint's secret environment variables.
+5. After deployment, verify the API at `https://<your-render-service>.onrender.com/health`. Use that HTTPS origin as `API_BASE_URL` when creating the Android release.
+
+**Free-tier limitations:** Render free web services sleep after 15 minutes without inbound HTTP or WebSocket traffic and can take about a minute to wake. The free API is suitable for testing, not a dependable production service. MongoDB Atlas M0 is limited to 512 MB and 100 operations/second. Cloudflare R2 Standard includes 10 GB-month storage, 1 million Class A operations, and 10 million Class B operations per month; usage above the allowance can incur charges. Do not add a payment method or upgrade a plan if keeping the project strictly free.
+
+Firebase Admin push notifications remain disabled until `FIREBASE_SERVICE_ACCOUNT_JSON` is added as a secret. Never commit credentials to this repository.
